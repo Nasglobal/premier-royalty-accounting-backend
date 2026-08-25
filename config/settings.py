@@ -74,8 +74,8 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 465
 EMAIL_USE_TLS = False
 EMAIL_USE_SSL = True
-EMAIL_HOST_USER = 'dev51lex@gmail.com'
-EMAIL_HOST_PASSWORD = 'dqgmpoxwqbfnzomh'
+EMAIL_HOST_USER = 'test-dev51lex@gmail.com'
+EMAIL_HOST_PASSWORD = 't-dqgmpoxwqbfnzomh'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 MIDDLEWARE = [
