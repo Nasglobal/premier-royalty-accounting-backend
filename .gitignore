@@ -1,0 +1,122 @@
+# ==============================
+# Python
+# ==============================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==============================
+# Virtual Environment
+# ==============================
+
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ==============================
+# Environment / Secrets
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Django
+# ==============================
+
+*.log
+
+# SQLite database
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+
+# ==============================
+# Django media / uploaded files
+# ==============================
+
+media/
+
+# ==============================
+# Static generated files
+# ==============================
+
+staticfiles/
+static_root/
+
+# ==============================
+# Python packages / builds
+# ==============================
+
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ==============================
+# Testing / Coverage
+# ==============================
+
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+
+# ==============================
+# IDEs
+# ==============================
+
+.vscode/
+.idea/
+*.code-workspace
+
+# ==============================
+# OS
+# ==============================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Temporary files
+# ==============================
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# ==============================
+# Excel / CSV temporary files
+# ==============================
+
+~$*.xlsx
+~$*.xls
+~$*.csv
+
+# ==============================
+# Jupyter
+# ==============================
+
+.ipynb_checkpoints/
+
+# ==============================
+# Redis / Celery
+# ==============================
+
+*.pid
+*.rdb
+*.aof
+celerybeat-schedule
+celerybeat.pid
