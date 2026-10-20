@@ -8,7 +8,7 @@ from django.conf import settings
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import authenticate
-from .models import Artists,IODARecordRoyalty,TuneAfriqueRecordRoyalty,BoomPlayRecordRoyalty,FiftyOneLexRecordRoyalty,KSEVENRecordRoyalty,Quater,ArtistsTemporalLocation,ArtistsMapping,ArtistsLoanAdvances,ArtistsTotalBalance,ArtistsDeductions,ArtistsTotalRoyaltyBalance,ArtistsFinalBalance,ArtistPayment
+from .models import Artists,IODARecordRoyalty,TuneAfriqueRecordRoyalty,BoomPlayRecordRoyalty,FiftyOneLexRecordRoyalty,KSEVENRecordRoyalty,Quater,ArtistsTemporalLocation,ArtistsMapping,ArtistsLoanAdvances,ArtistsTotalBalance,ArtistsDeductions,ArtistsTotalRoyaltyBalance,ArtistsFinalBalance,ArtistPayment,UserQuater
 
 
 
@@ -196,7 +196,8 @@ class KSEVENRecordSerializer(serializers.ModelSerializer):
 class QuaterSerializer(serializers.ModelSerializer):
     class Meta:
         model = Quater
-        fields = ["id", "YearQuater", "FileName"]
+        fields = ["id", "YearQuater", "FileName","Status"]
+
 
 class ArtistsTemporalLocationSerializer(serializers.ModelSerializer):
     class Meta:
@@ -243,3 +244,9 @@ class ArtistsPaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = ArtistPayment
         fields = '__all__'
+
+
+class UserQuaterSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserQuater
+        fields = ["id", "YearQuater","Status"]

@@ -147,6 +147,7 @@ class KSEVENRecordRoyalty(models.Model):
 class Quater(models.Model):
     YearQuater = models.CharField(max_length=255,blank=True,null=True)
     FileName = models.CharField(max_length=255,blank=True,null=True)
+    Status = models.CharField(max_length=255,blank=True,null=True)
     def __str__(self):
         return self.YearQuater
 
@@ -222,7 +223,13 @@ class ArtistPayment(models.Model):
     InvoiceUrl = models.TextField(blank=True, null=True)
     def __str__(self):
         return f"{self.ArtistName} - {self.Quarter} - {self.AmountPaid}"
- 
-            
+
+
+class UserQuater(models.Model):
+
+    YearQuater = models.CharField(max_length=255,blank=True,null=True)
+    Status = models.CharField(max_length=255,blank=True,null=True)
+    def __str__(self):
+        return self.YearQuater         
             
     

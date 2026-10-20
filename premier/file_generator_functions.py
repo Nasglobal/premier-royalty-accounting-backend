@@ -141,10 +141,10 @@ def create_arstist_statement_pdf(artist_name,quarter,dollar,pounds,tax):
             elements.append(Spacer(1, 24))
             summary_table_data = []
 
-            first_row = [Paragraph("<b>Arstist Name</b>", gray_text_style),Paragraph("<b>Dollar ExchangeRate</b>", gray_text_style), 
-                        Paragraph("<b>Euro ExchangeRate</b>", gray_text_style), Paragraph("<b>Date</b>", gray_text_style)]
+            first_row = [Paragraph("<b>Arstist Name</b>", gray_text_style),Paragraph("<b></b>", gray_text_style), 
+                        Paragraph("<b></b>", gray_text_style), Paragraph("<b>Date</b>", gray_text_style)]
             summary_table_data.append(first_row)
-            second_row = [Paragraph(f"<b>{artist_name}</b>", black_text_style), Paragraph(f"<b>N{dollar}</b>", black_text_style),Paragraph(f"<b>N{pounds}</b>", black_text_style), Paragraph(f"<b>{date_value}</b>", black_text_style)]
+            second_row = [Paragraph(f"<b>{artist_name}</b>", black_text_style), Paragraph(f"", black_text_style),Paragraph(f"", black_text_style), Paragraph(f"<b>{date_value}</b>", black_text_style)]
             summary_table_data.append(second_row)
             summary_table_data.append(["","","",""])
 
@@ -284,23 +284,25 @@ def create_arstist_statement_pdf(artist_name,quarter,dollar,pounds,tax):
             summary_table_data.append(["","","",""])
 
             artistbalance_exists = ArtistsTotalBalance.objects.filter(ArtistName=artist_name).first()
-
             artist_deduction_exists = (
                     ArtistsDeductions.objects
                     .filter(ArtistName=artist_name, Quarter=quarter)
-                    .order_by("-id")
-                    .first()
+                    .values()
+                    # .order_by("-id")
+                    # .first()
                 )
 
             if artist_deduction_exists:
-                total_netdue = total_netdue - float(artist_deduction_exists.Amount)
+                deduct_value = artist_deduction_exists.aggregate(deduct_value=Sum('Amount'))['deduct_value'] or 0
+                #total_netdue = round(total_netdue,2) - round(float(artist_deduction_exists.Amount),2)
+                total_netdue = round(total_netdue,2) - round(float(deduct_value),2)
                 next_row_exp = [Paragraph("<b>Deductions</b>", gray_text_style), 
                         Paragraph("<b>Artist Payable</b>", gray_text_style),
                         Paragraph("<b>Current Debt</b>", gray_text_style),
                         "",
                         ]
                 summary_table_data.append(next_row_exp)
-                next_rows_exp = [Paragraph(f"<b>N{artist_deduction_exists.Amount}</b>", black_text_style),
+                next_rows_exp = [Paragraph(f"<b>N{deduct_value}</b>", black_text_style),
                             Paragraph(f"<b>N{round(total_netdue,3)}</b>", black_text_style),
                             Paragraph(f"<b>N{artistbalance_exists.Amount or 0}</b>", black_text_style),
                             "", 
@@ -360,7 +362,7 @@ def create_arstist_statement_pdf(artist_name,quarter,dollar,pounds,tax):
             else:
                 #update if its a new quater
                 ArtistsTotalRoyaltyBalance.objects.create(ArtistName=artist_name,Quarter=quarter,Amount=total_netdue)
-                 #update balance carried forward
+                #update balance carried forward
                 final_balance_exists = ArtistsFinalBalance.objects.filter(ArtistName=artist_name).first()
                 if final_balance_exists:
                     prevb = final_balance_exists.prevBalance
@@ -629,6 +631,11 @@ def create_arstist_statement_pdf(artist_name,quarter,dollar,pounds,tax):
                 # Add the table to elements
                 elements.append(table)
 
+            quater_data = Quater.objects.filter(YearQuater=quarter)
+            for data in quater_data:
+                data.Status = "Resolved"
+                data.save()
+            
         else:
             return None
             # elements.append(Paragraph("No Artist data found for 51 lex royalty ", bold_style))
@@ -893,9 +900,14 @@ def create_arstist_statement_csv(artist_name,quarter,dollar,pounds,tax):
 
 
 def reset_all_tables():
-    tables = ["premier_boomplayrecordroyalty","premier_fiftyoneLexrecordroyalty","premier_iodarecordroyalty","premier_tuneafriquerecordroyalty","premier_ksevenrecordroyalty","premier_quater"]
-    #premier_artiststemporallocation","premier_artistsmapping
-    #"premier_boomplayrecordroyalty","premier_fiftyoneLexrecordroyalty","premier_iodarecordroyalty","premier_tuneafriquerecordroyalty","premier_ksevenrecordroyalty","premier_quater"
+    tables = ["premier_boomplayrecordroyalty","premier_fiftyoneLexrecordroyalty",
+                "premier_iodarecordroyalty","premier_tuneafriquerecordroyalty",
+                "premier_ksevenrecordroyalty","premier_quater","premier_artiststotalbalance",
+                "premier_artistsdeductions","premier_artistsfinalbalance",
+                "premier_artistsmapping","premier_artiststemporallocation",
+                "premier_artistsloanadvances","premier_artiststotalroyaltybalance",
+                "premier_artistpayment","premier_userquater"]
+   
     try:
         with connection.cursor() as cursor:
           cursor.execute("SET FOREIGN_KEY_CHECKS = 0;")
